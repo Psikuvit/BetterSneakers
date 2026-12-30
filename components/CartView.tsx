@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import { cartTotal, MAX_QTY } from "@/lib/cart";
 import { findProduct, usd } from "@/lib/products";
@@ -15,12 +16,13 @@ export function CartView() {
         {lines.map(([key, qty]) => {
           const [slug, size] = key.split(":");
           const product = findProduct(slug)!;
-          const label = `${product.name}, size ${size}`;
+          const name = `${product.brand} ${product.name}`;
+          const label = `${name}, size ${size}`;
           return (
             <li key={key}>
-              <span className="swatch" style={{ background: product.stage }} />
+              <Image src={`/posters/${slug}.webp`} alt="" width={80} height={80} style={{ background: product.stage }} />
               <span className="line-name">
-                <Link href={`/product/${slug}`}>{product.name}</Link>
+                <Link href={`/product/${slug}`}>{name}</Link>
                 <small>US size {size}</small>
               </span>
               <select aria-label={`Quantity of ${label}`} value={qty} onChange={(e) => update(key, Number(e.target.value))}>

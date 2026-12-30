@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Cart" };
 
 export default function CartPage() {
   return (
-    <div className="cart">
+    <div className="page cart">
       <h1>Cart</h1>
       <CartView />
     </div>

@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CartLink } from "@/components/CartLink";
+import { products } from "@/lib/products";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
@@ -22,11 +23,16 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </header>
         <main>{children}</main>
         <footer>
-          3D model:{" "}
-          <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe">
-            Materials Variants Shoe
-          </a>{" "}
-          © 2021 Shopify, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+          <p>A demo shop. Not affiliated with the brands shown.</p>
+          <p>
+            3D models, compressed for the web and used under{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>:
+          </p>
+          <ul>
+            {products.map((p) => (
+              <li key={p.slug}><a href={p.scan.url}>{p.brand} {p.name}</a> by {p.scan.by}</li>
+            ))}
+          </ul>
         </footer>
       </body>
     </html>

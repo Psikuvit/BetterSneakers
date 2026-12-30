@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { type Product, usd } from "@/lib/products";
 import { poseAt } from "@/lib/story";
 import { useModelViewer } from "./useModelViewer";
@@ -9,7 +9,8 @@ export function ScrollStory({ product }: { product: Product }) {
   const story = useRef<HTMLElement>(null);
   const { ref, failed } = useModelViewer();
 
-  useEffect(() => {
+  // Layout effect: its cleanup runs as the page is removed, so no scroll event can reach a missing section.
+  useLayoutEffect(() => {
     const el = ref.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     function onScroll() {

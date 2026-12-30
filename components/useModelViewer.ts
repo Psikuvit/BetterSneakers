@@ -20,7 +20,11 @@ export function useModelViewer() {
     const onError = () => setFailed(true);
     el.addEventListener("error", onError);
     // Imported here because the library needs browser globals.
-    import("@google/model-viewer").catch(onError);
+    import("@google/model-viewer")
+      .then(({ ModelViewerElement }) => {
+        ModelViewerElement.minimumRenderScale = 1; // by default it blurs the model whenever frames run slow
+      })
+      .catch(onError);
     return () => el.removeEventListener("error", onError);
   }, []);
 
